@@ -35,7 +35,17 @@ if(form){
  draft=`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nInterest: ${data.get('interest')}\nBusiness: ${data.get('business')||'Not supplied'}\nBudget: ${data.get('budget')||'Not sure yet'}\nDeadline: ${data.get('deadline')||'Flexible / not supplied'}\nPlatform: ${data.get('platform')||'Not supplied'}\nContent: ${data.get('content')||'Not supplied'}\nReferences: ${data.get('references')||'Not supplied'}\nRequirements: ${data.get('requirements')||'Not supplied'}\nTemplate / order: ${data.get('order')||'Not supplied'}\n\n${data.get('message')}`;
  if(!liveEndpoint){$('#draft-text').value=draft;$('#draft-note').textContent=hasEmail?'Your email draft is ready. Review it, then open your email app and send it. Nothing has been sent yet.':'Preview only. No inbox is connected and nothing has been sent or stored. You can copy this draft.';const send=$('#send-email');send.hidden=!hasEmail;if(hasEmail)send.href=`mailto:${email}?subject=${encodeURIComponent('Website inquiry: '+data.get('interest'))}&body=${encodeURIComponent(draft)}`;$('#copy-status').textContent='';dialog.showModal();status.textContent='Draft prepared. Nothing has been sent.';return;}
  submit.disabled=true;status.textContent='Sending your inquiry…';const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
- try{const result=await fetch(endpoint,{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal});if(!result.ok)throw new Error('Send failed');status.textContent='Thank you. Your inquiry was submitted successfully.';form.reset();}catch{status.textContent='We couldn’t confirm delivery. Please try again later'+(hasEmail?' or use the email link.':'.');}finally{clearTimeout(timeout);submit.disabled=false;}
+ try{
+  const payload=Object.fromEntries(data.entries());
+  payload._subject='Website inquiry: '+data.get('interest');
+  const result=await fetch(endpoint,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'application/json',Accept:'application/json'},signal:controller.signal});
+  const response=await result.json();
+  if(!result.ok||String(response.success)!=='true')throw new Error(response.message||'Send failed');
+  status.textContent='Thank you. Your inquiry was submitted successfully.';
+  form.reset();
+ }catch{
+  status.textContent='We couldn’t confirm delivery. Please try again later'+(hasEmail?' or use the email link.':'.');
+ }finally{clearTimeout(timeout);submit.disabled=false;}
  });
  $('[data-close-dialog]').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>submit.focus());
  $('#copy-draft').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(draft);$('#copy-status').textContent='Draft copied. Nothing has been sent.';}catch{$('#draft-text').focus();$('#draft-text').select();$('#copy-status').textContent='Select and copy the draft above using your device’s copy command.';}});
