@@ -37,7 +37,8 @@ if(form){
  submit.disabled=true;status.textContent='Sending your inquiry…';const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
  try{
   const payload=Object.fromEntries(data.entries());
-  payload._subject='Website inquiry: '+data.get('interest');
+ payload._subject='New contact form submission — Back2Life Designs';
+payload._replyto=data.get('email');
   const result=await fetch(endpoint,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'application/json',Accept:'application/json'},signal:controller.signal});
   const response=await result.json();
   if(!result.ok||String(response.success)!=='true')throw new Error(response.message||'Send failed');
