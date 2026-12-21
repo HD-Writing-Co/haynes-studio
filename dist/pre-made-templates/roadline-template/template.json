@@ -3,6 +3,7 @@
   "name": "Roadline Auto Parts",
   "slug": "roadline-template",
   "category": "Automotive",
+  "niche": "Automotive",
   "price": 49,
   "currency": "USD",
   "priceLabel": "$49 · one-time purchase",
