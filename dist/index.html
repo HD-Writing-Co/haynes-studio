@@ -13,7 +13,7 @@
     </title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <script defer src="site-config.js"></script>
-    <script defer src="script.js"></script>
+    <script defer src="script.js?v=contact2"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -392,7 +392,7 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 16px;
       }
-      .tiles > div,
+      .tiles > a,
       article {
         border: 1px solid #e8dce5;
         border-radius: 18px;
@@ -401,35 +401,20 @@
         flex-direction: column;
         position: relative;
       }
-      .tiles > div:focus-within,
-      .tiles > div:hover {
+      .tiles > a:focus-within,
+      .tiles > a:hover {
         border-color: var(--accent);
         box-shadow: 0 8px 24px #39172e10;
       }
-      .tiles svg {
-        color: var(--accent);
-        background: var(--paper);
-        width: 48px;
-        height: 48px;
-        padding: 10px;
-        border-radius: 13px;
-      }
-      .tiles p,
-      article p,
-      .steps p {
-        margin: 0 0 20px;
-        font-size: 15px;
-      }
-      .tiles h3 {
-        margin: 18px 0 10px;
-      }
-      .links {
-        margin-top: auto;
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .links a,
+      .tiles > a {overflow:hidden;padding:0;font-weight:400}
+      .tiles img,.tiles svg {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;background:linear-gradient(120deg,#211445,#9852bb)}
+      .tiles > a:last-child svg {background:linear-gradient(125deg,#662046,#df629a)}
+      .tiles h3 {margin:18px 16px 8px}
+      .tiles span {margin:auto 16px 18px;color:var(--accent);font-size:14px;font-weight:600}
+      .button-row {display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+      #send-email {text-decoration:underline}
+      @media(max-width:380px){nav a,nav details{font-size:12px}nav{padding-inline:3vw}}
+      article p,.steps p {margin:0 0 20px;font-size:15px}
       article a,
       aside a,
       #email-link,
@@ -438,15 +423,6 @@
         text-decoration: underline;
         text-underline-offset: 4px;
       }
-      .links a:first-child:after {
-        content: "";
-        position: absolute;
-        inset: 0;
-      }
-      .links a + a {
-        z-index: 1;
-      }
-      .tiles > div:last-child,
       #process,
       .contact,
       aside {
@@ -633,15 +609,12 @@
         .tiles {
           gap: 9px;
         }
-        .tiles > div {
-          padding: 14px;
-        }
+        .tiles span {margin:0 10px 14px;font-size:13px}
         .tiles h3 {
           font-size: 18px;
           line-height: 1.15;
         }
-        .tiles p,
-        .links a {
+        .tiles span {
           font-size: 14px;
         }
         .steps {
@@ -699,6 +672,7 @@
     <nav>
       <b><span class="logo">B</span>Back2Life Designs</b
       ><a href="#work">Industries</a>
+      <a href="pre-made-templates/index.html">Templates</a>
       <details id="services">
         <summary>Services</summary>
         <div>
@@ -706,7 +680,7 @@
           ><a href="#pricing" data-show="1">Content writing</a
           ><a href="#pricing" data-show="2">SEO</a
           ><a href="#pricing" data-show="3">Content marketing</a
-          ><a href="pre-made-templates/index.html">All templates →</a>
+          >
         </div>
       </details>
       <a href="#process">Process</a><a href="#pricing" data-show="0">Pricing</a
@@ -736,182 +710,18 @@
           <small>Explore by industry</small>
           <h2>What kind of business <em>do you run?</em></h2>
           <p>
-            Choose an industry to open an example. PokémonCraze is my own site.
-            The other examples are working template demos.
+            Choose an industry to explore a website, or <a href="pre-made-templates/index.html">browse all nine templates →</a>.
           </p>
         </div>
         <div class="tiles">
-          <div>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M6 3v18M3 6h6M3 10h6M3 14h6M16 2l2 6 4 2-4 2-2 6-2-6-4-2 4-2Z"
-              />
-            </svg>
-            <h3>Beauty & salons</h3>
-            <p>Explore services, meet the stylist and plan a visit.</p>
-            <div class="links">
-              <a href="pre-made-templates/veloura-beauty-pro-theme/index.html"
-                >Veloura Beauty Pro →</a
-              ><a
-                href="pre-made-templates/beauty-personal-care-starter-free/index.html"
-                >Beauty & Personal Care Starter →</a
-              >
-            </div>
-          </div>
-          <div>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M2 21h20M4 21V7l9-4v18M13 9h7v12M8 10h1m-1 4h1m7 0h1" />
-            </svg>
-            <h3>Construction</h3>
-            <p>Show finished builds and invite project inquiries.</p>
-            <div class="links">
-              <a
-                href="pre-made-templates/ironwood-construction-pro-theme/index.html"
-                >Ironwood Construction →</a
-              >
-            </div>
-          </div>
-          <div>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M4 3v6q3 4 6 0V3M7 3v18M19 21V3q-6 4-5 11h5" />
-            </svg>
-            <h3>Restaurants</h3>
-            <p>Put the menu, hours and reservation details up front.</p>
-            <div class="links">
-              <a
-                href="pre-made-templates/sable-saffron-restaurant-pro-theme/index.html"
-                >Sable & Saffron →</a
-              ><a href="pre-made-templates/table-thyme-template-free/index.html"
-                >Table & Thyme →</a
-              >
-            </div>
-          </div>
-          <div>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 18v-7l3-6h12l3 6v7H3ZM3 11h18M6 15h2m8 0h2M5 18v3m14-3v3"
-              />
-            </svg>
-            <h3>Automotive</h3>
-            <p>Help drivers find a repair service or shop for parts.</p>
-            <div class="links">
-              <a href="pre-made-templates/northline-auto-template/index.html"
-                >Northline Auto →</a
-              ><a href="pre-made-templates/roadline-template/index.html"
-                >Roadline Auto Parts →</a
-              >
-            </div>
-          </div>
-          <div>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M2 13 12 4l10 9M5 12v8h14v-8M9 20v-6h6v6" />
-            </svg>
-            <h3>Roofing</h3>
-            <p>Walk homeowners through roof types and estimate requests.</p>
-            <div class="links">
-              <a href="pre-made-templates/ridgeline/demo/index.html"
-                >Ridgeline →</a
-              >
-            </div>
-          </div>
-          <div>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M15 3a6 6 0 0 0-6 8l-7 7 4 4 7-7a6 6 0 0 0 8-7l-4 4-5-5Z"
-              />
-            </svg>
-            <h3>Home services</h3>
-            <p>Make it easy to check coverage and request a quote.</p>
-            <div class="links">
-              <a href="pre-made-templates/home-services-starter/index.html"
-                >Home Services Starter →</a
-              >
-            </div>
-          </div>
-          <div>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M3 5h18v14H3ZM7 9h4v5H7ZM14 9h4m-4 4h4M7 16h11" />
-            </svg>
-            <h3>Gaming & blogs</h3>
-            <p>Explore my Pokémon guides, articles and searchable archives.</p>
-            <div class="links">
-              <a href="https://pokemoncraze.com/">PokémonCraze →</a>
-            </div>
-          </div>
-          <div>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M12 4v16M4 12h16" />
-            </svg>
-            <h3>Something else?</h3>
-            <p>Tell me what your customers need to do on your site.</p>
-            <div class="links">
-              <a href="#contact">Describe your idea →</a>
-            </div>
-          </div>
+          <a href="pre-made-templates/veloura-beauty-pro-theme/index.html"><img loading="lazy" src="pre-made-templates/veloura-beauty-pro-theme/preview.webp" alt=""><h3>Beauty & salons</h3><span>Veloura Beauty Pro →</span></a>
+          <a href="pre-made-templates/ironwood-construction-pro-theme/index.html"><img loading="lazy" src="pre-made-templates/ironwood-construction-pro-theme/preview.webp" alt=""><h3>Construction</h3><span>Ironwood Construction →</span></a>
+          <a href="pre-made-templates/sable-saffron-restaurant-pro-theme/index.html"><img loading="lazy" src="pre-made-templates/sable-saffron-restaurant-pro-theme/preview.webp" alt=""><h3>Restaurants</h3><span>Sable & Saffron →</span></a>
+          <a href="pre-made-templates/northline-auto-template/index.html"><img loading="lazy" src="assets/template-previews/northline-auto-template.webp" alt=""><h3>Automotive</h3><span>Northline Auto →</span></a>
+          <a href="pre-made-templates/ridgeline/demo/index.html"><img loading="lazy" src="assets/ridgeline-preview.svg" alt=""><h3>Roofing</h3><span>Ridgeline →</span></a>
+          <a href="pre-made-templates/home-services-starter/index.html"><img loading="lazy" src="assets/template-previews/home-services-starter.webp" alt=""><h3>Home services</h3><span>Home Services Starter →</span></a>
+          <a href="https://pokemoncraze.com/"><svg aria-hidden="true" viewBox="0 0 320 180"><circle cx="160" cy="90" r="116" fill="#fff" opacity=".12"/><circle cx="160" cy="90" r="80" fill="#fff" opacity=".15"/><g transform="translate(160 90)"><path fill="#fff0fb" d="M-50-30H50Q71-29 77 16T39 30L28 17H-28L-39 30Q-83 60-77 16T-50-30"/><path d="M-56-2h24m-12-12v24" stroke="#452047" stroke-width="7"/><circle cx="36" cy="4" r="6" fill="#de4590"/><circle cx="52" cy="-9" r="6" fill="#64248f"/></g></svg><h3>Gaming & blogs</h3><span>PokémonCraze →</span></a>
+          <a href="#contact"><svg aria-hidden="true" viewBox="0 0 320 180"><circle cx="160" cy="90" r="116" fill="#fff" opacity=".12"/><circle cx="160" cy="90" r="80" fill="#fff" opacity=".15"/><g transform="translate(160 90)"><rect x="-62" y="-36" rx="14" width="124" height="72" fill="white"/><path d="M-41 30v25l30-25" fill="white"/><path d="M-32 0h64" stroke="#ac2568" stroke-width="12" stroke-dasharray="1 30" stroke-linecap="round"/></g></svg><h3>Something else?</h3><span>Describe your idea →</span></a>
         </div>
       </section>
       <section id="process">

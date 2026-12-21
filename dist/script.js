@@ -33,10 +33,30 @@ if(form){
  let draft='';
  form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;if(form.elements._gotcha.value)return;const data=new FormData(form);
  draft=`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nInterest: ${data.get('interest')}\nBusiness: ${data.get('business')||'Not supplied'}\nBudget: ${data.get('budget')||'Not sure yet'}\nDeadline: ${data.get('deadline')||'Flexible / not supplied'}\nPlatform: ${data.get('platform')||'Not supplied'}\nContent: ${data.get('content')||'Not supplied'}\nReferences: ${data.get('references')||'Not supplied'}\nRequirements: ${data.get('requirements')||'Not supplied'}\nTemplate / order: ${data.get('order')||'Not supplied'}\n\n${data.get('message')}`;
- if(!liveEndpoint){$('#draft-text').value=draft;$('#draft-note').textContent=hasEmail?'Your email draft is ready. Review it, then open your email app and send it. Nothing has been sent yet.':'Preview only. No inbox is connected and nothing has been sent or stored. You can copy this draft.';const send=$('#send-email');send.hidden=!hasEmail;if(hasEmail)send.href=`mailto:${email}?subject=${encodeURIComponent('Website inquiry: '+data.get('interest'))}&body=${encodeURIComponent(draft)}`;$('#copy-status').textContent='';dialog.showModal();status.textContent='Draft prepared. Nothing has been sent.';return;}
+ function offerDraft(note) {
+   $('#draft-text').value=draft;
+   $('#draft-note').textContent=note;
+   const send=$('#send-email');
+   send.hidden=!hasEmail;
+   if(hasEmail){
+     const link='mailto:'+email+'?subject='+encodeURIComponent('Website inquiry: '+data.get('interest'));
+     const full=link+'&body='+encodeURIComponent(draft);
+     send.href=full.length>1900?link:full;
+     if(full.length>1900) $('#draft-note').textContent+=' Copy the long draft before opening your email app, then paste it in.';
+   }
+   $('#copy-status').textContent='';
+   dialog.showModal();
+ }
+ if(!liveEndpoint){
+   offerDraft(hasEmail?'Review your draft, then send it from your email app.':'Preview only. You can copy this draft.');
+   status.textContent='Draft prepared. Nothing has been sent.';
+   return;
+ }
  submit.disabled=true;status.textContent='Sending your inquiry…';const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
  try{
   const payload=Object.fromEntries(data.entries());
+ delete payload._gotcha;
+ payload._url=location.origin+location.pathname;
  payload._subject='New contact form submission — Back2Life Designs';
 payload._replyto=data.get('email');
   const result=await fetch(endpoint,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'application/json',Accept:'application/json'},signal:controller.signal});
@@ -45,7 +65,8 @@ payload._replyto=data.get('email');
   status.textContent='Thank you. Your inquiry was submitted successfully.';
   form.reset();
  }catch{
-  status.textContent='We couldn’t confirm delivery. Please try again later'+(hasEmail?' or use the email link.':'.');
+  status.textContent='Delivery unconfirmed. Your details are still in the form.';
+  offerDraft('We couldn’t confirm delivery. '+(hasEmail?'Send this draft directly to '+email+' using your email app, or copy it below.':'Copy your draft below.'));
  }finally{clearTimeout(timeout);submit.disabled=false;}
  });
  $('[data-close-dialog]').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>submit.focus());
