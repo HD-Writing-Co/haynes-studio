@@ -30,6 +30,8 @@ if(form){
  if(liveEndpoint){submit.firstChild.textContent='Send inquiry ';$('#contact-mode').textContent='Your inquiry is sent to the studio’s connected form service.';}
  else if(hasEmail){submit.firstChild.textContent='Prepare email ';$('#contact-mode').textContent='Prepare an email draft, then review and send it in your email app.';}
  if(hasEmail){const link=$('#email-link');link.hidden=false;link.textContent=email;link.href='mailto:'+email;}
+ const directDraft=$('#email-draft');
+ if(directDraft)directDraft.hidden=!(liveEndpoint&&hasEmail);
  let draft='';
  form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;if(form.elements._gotcha.value)return;const data=new FormData(form);
  draft=`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nInterest: ${data.get('interest')}\nBusiness: ${data.get('business')||'Not supplied'}\nBudget: ${data.get('budget')||'Not sure yet'}\nDeadline: ${data.get('deadline')||'Flexible / not supplied'}\nPlatform: ${data.get('platform')||'Not supplied'}\nContent: ${data.get('content')||'Not supplied'}\nReferences: ${data.get('references')||'Not supplied'}\nRequirements: ${data.get('requirements')||'Not supplied'}\nTemplate / order: ${data.get('order')||'Not supplied'}\n\n${data.get('message')}`;
@@ -47,12 +49,12 @@ if(form){
    $('#copy-status').textContent='';
    dialog.showModal();
  }
- if(!liveEndpoint){
+ if(!liveEndpoint||e.submitter?.id==="email-draft"){
    offerDraft(hasEmail?'Review your draft, then send it from your email app.':'Preview only. You can copy this draft.');
    status.textContent='Draft prepared. Nothing has been sent.';
    return;
  }
- submit.disabled=true;status.textContent='Sending your inquiry…';const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
+ submit.disabled=true;if(directDraft)directDraft.disabled=true;status.textContent='Sending your inquiry…';const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
  try{
   const payload=Object.fromEntries(data.entries());
  delete payload._gotcha;
@@ -67,7 +69,7 @@ payload._replyto=data.get('email');
  }catch{
   status.textContent='Delivery unconfirmed. Your details are still in the form.';
   offerDraft('We couldn’t confirm delivery. '+(hasEmail?'Send this draft directly to '+email+' using your email app, or copy it below.':'Copy your draft below.'));
- }finally{clearTimeout(timeout);submit.disabled=false;}
+ }finally{clearTimeout(timeout);submit.disabled=false;if(directDraft)directDraft.disabled=false;}
  });
  $('[data-close-dialog]').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>submit.focus());
  $('#copy-draft').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(draft);$('#copy-status').textContent='Draft copied. Nothing has been sent.';}catch{$('#draft-text').focus();$('#draft-text').select();$('#copy-status').textContent='Select and copy the draft above using your device’s copy command.';}});

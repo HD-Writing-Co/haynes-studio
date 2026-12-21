@@ -13,7 +13,7 @@
     </title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <script defer src="site-config.js"></script>
-    <script defer src="script.js?v=contact2"></script>
+    <script defer src="script.js?v=contact3"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -70,23 +70,21 @@
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
-    <nav>
-      <b><span class="logo">B</span>Back2Life Designs</b
-      ><a href="#work">Industries</a>
-      <a href="pre-made-templates/index.html">Templates</a>
-      <details id="services">
-        <summary>Services</summary>
-        <div>
-          <a href="#pricing" data-show="0">Web design</a
-          ><a href="#pricing" data-show="1">Content writing</a
-          ><a href="#pricing" data-show="2">SEO</a
-          ><a href="#pricing" data-show="3">Content marketing</a
-          >
-        </div>
-      </details>
-      <a href="#process">Process</a><a href="#pricing" data-show="0">Pricing</a
-      ><a class="cta" href="#contact">Message Billy →</a>
-    </nav>
+    <nav aria-label="Main navigation">
+ <b><a class="brand" href="index.html"><span class="logo">B</span>Back2Life Designs</a></b>
+ <a href="#work">Industries</a>
+ <a href="pre-made-templates/index.html">Templates</a>
+ <details id="services"><summary>Services</summary><div>
+  <a href="web-design.html">Web design</a>
+  <a href="content-writing.html">Content writing</a>
+  <a href="seo.html">SEO</a>
+  <a href="content-marketing.html">Content marketing</a></div></details>
+ <a href="#process">Process</a>
+ <a href="#pricing" data-show="0">Pricing</a>
+ <a href="about.html">About us</a>
+ <a href="blog/index.html">Blog</a>
+ <a class="cta" href="#contact">Message Billy →</a>
+</nav>
     <main id="main">
       <header class="hero" id="studio">
         <div class="intro">
@@ -119,7 +117,7 @@
           <a href="pre-made-templates/ironwood-construction-pro-theme/index.html"><img loading="lazy" src="pre-made-templates/ironwood-construction-pro-theme/preview.webp" alt=""><h3>Construction</h3><span>Ironwood Construction →</span></a>
           <a href="pre-made-templates/sable-saffron-restaurant-pro-theme/index.html"><img loading="lazy" src="pre-made-templates/sable-saffron-restaurant-pro-theme/preview.webp" alt=""><h3>Restaurants</h3><span>Sable & Saffron →</span></a>
           <a href="pre-made-templates/northline-auto-template/index.html"><img loading="lazy" src="assets/template-previews/northline-auto-template.webp" alt=""><h3>Automotive</h3><span>Northline Auto →</span></a>
-          <a href="pre-made-templates/ridgeline/demo/index.html"><img loading="lazy" src="assets/ridgeline-preview.svg" alt=""><h3>Roofing</h3><span>Ridgeline →</span></a>
+          <a href="pre-made-templates/ridgeline/index.html"><img loading="lazy" src="assets/ridgeline-preview.svg" alt=""><h3>Roofing</h3><span>Ridgeline →</span></a>
           <a href="pre-made-templates/home-services-starter/index.html"><img loading="lazy" src="assets/template-previews/home-services-starter.webp" alt=""><h3>Home services</h3><span>Home Services Starter →</span></a>
           <a href="https://pokemoncraze.com/"><img loading="lazy" src="assets/template-previews/pokemoncraze.jpg" alt=""><h3>Gaming & blogs</h3><span>PokémonCraze →</span></a>
           <a href="#contact"><svg aria-hidden="true" viewBox="0 0 320 180"><circle cx="160" cy="90" r="116" fill="#fff" opacity=".12"/><circle cx="160" cy="90" r="80" fill="#fff" opacity=".15"/><g transform="translate(160 90)"><rect x="-62" y="-36" rx="14" width="124" height="72" fill="white"/><path d="M-41 30v25l30-25" fill="white"/><path d="M-32 0h64" stroke="#ac2568" stroke-width="12" stroke-dasharray="1 30" stroke-linecap="round"/></g></svg><h3>Something else?</h3><span>Describe your idea →</span></a>
@@ -186,6 +184,7 @@
           </button>
         </div>
         <div id="plan0" class="panel">
+          <div class="service-link"><a href="web-design.html">Explore web design →</a></div>
           <p class="note">
             One-time website prices include a month of basic maintenance after
             launch for small text changes, image swaps and promotional updates.
@@ -228,10 +227,11 @@
           <p class="note">
             You supply text and photos. One revision round is included. Hosting,
             domains, licenses, new features and extra pages are quoted
-            separately.
+            separately. <a href="web-design.html#care">See payment details and optional maintenance from $39/month →</a>
           </p>
         </div>
         <div id="plan1" class="panel" hidden>
+          <div class="service-link"><a href="content-writing.html">Explore content writing →</a></div>
           <p class="note">
             Each article runs 750–1,200 words and includes research, editing, a
             headline, a meta description and one revision.
@@ -272,6 +272,7 @@
           </p>
         </div>
         <div id="plan2" class="panel" hidden>
+          <div class="service-link"><a href="seo.html">Explore SEO →</a></div>
           <p class="note">
             One-time services. Choose a written review, hands-on updates or a
             custom plan for a larger site.
@@ -319,6 +320,7 @@
           </p>
         </div>
         <div id="plan3" class="panel" hidden>
+          <div class="service-link"><a href="content-marketing.html">Explore content marketing →</a></div>
           <aside class="full">
             <h3>$75 trial <small>One time</small></h3>
             <p>
@@ -422,9 +424,9 @@
               enough. No call required.
             </p>
             <p class="contact-note" id="contact-mode">
-              Preview mode · inquiries are not sent yet.
+              Email Billy directly or use the form below.
             </p>
-            <a id="email-link" hidden></a>
+            <a id="email-link" href="mailto:ghanes14@gmail.com">ghanes14@gmail.com</a>
           </div>
           <form id="inquiry-form">
             <div class="form-grid">
@@ -463,7 +465,7 @@
                   <option>E-commerce website</option>
                   <option>Template customization</option>
                   <option>Hosting & launch help</option>
-                  <option>Template question</option>
+                  <option>Template question</option><option>Basic updates</option><option>Frequent updates</option>
                 </select></label
               ><label
                 >Business or website<input
@@ -556,6 +558,7 @@
                 <path d="M5 19L19 5M5 5H19V19" />
               </svg>
             </button>
+            <button type="submit" hidden id="email-draft">Prepare an email instead</button>
             <p id="form-status" role="status"></p>
             <noscript
               ><p>
@@ -566,12 +569,12 @@
         </div>
       </section>
     </main>
-    <footer>
-      <b>© <span data-year></span> Back2Life Designs</b
-      ><a href="privacy.html">Privacy</a
-      ><a href="terms.html">Terms &amp; licensing</a
-      ><a href="#top">Back to top ↑</a>
-    </footer>
+    <footer><b>© <span data-year></span> Back2Life Designs</b>
+ <a href="about.html">About us</a>
+ <a href="blog/index.html">Blog</a>
+ <a href="privacy.html">Privacy</a>
+ <a href="terms.html">Terms &amp; licensing</a>
+ <a href="#top">Back to top ↑</a></footer>
     <dialog id="draft-dialog" aria-labelledby="draft-title">
       <div class="dialog-head">
         <h2 id="draft-title">Your inquiry draft</h2>
@@ -613,6 +616,11 @@
               .focus({ preventScroll: true });
         });
       });
+      const requestedPlan = new URLSearchParams(location.search).get("plan");
+      const interest = document.getElementById("interest");
+      if (requestedPlan && Array.from(interest.options).some(o => o.value === requestedPlan)) {
+        interest.value = requestedPlan;
+      }
       const service = new URLSearchParams(location.search).get("service");
       if (["web", "writing", "seo", "marketing"].includes(service)) {
         const id = ["web", "writing", "seo", "marketing"].indexOf(service);

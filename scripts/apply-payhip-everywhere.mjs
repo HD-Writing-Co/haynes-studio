@@ -36,13 +36,13 @@ for (const [slug, p] of Object.entries(all)) {
 }
 
 const CSS = `<style id="b2l-payhip-style">
-.b2l-checkout-ribbon{box-sizing:border-box;position:relative;z-index:999;background:#12372f;color:#fff!important;display:flex;align-items:center;justify-content:center;gap:12px 24px;padding:12px 20px;font:600 14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;text-align:center;flex-wrap:wrap;border-bottom:2px solid #c59b5c}
+.b2l-checkout-ribbon{box-sizing:border-box;position:relative;z-index:999;background:#35142f;color:#fff!important;display:flex;align-items:center;justify-content:center;gap:12px 24px;padding:12px 20px;font:600 14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;text-align:center;flex-wrap:wrap;border-bottom:2px solid #9f2168}
 .b2l-checkout-ribbon *{box-sizing:border-box}.b2l-checkout-ribbon strong{color:#fff;font-weight:800}.b2l-checkout-ribbon .b2l-price{color:#fff;font-size:18px;font-weight:800}
-.b2l-checkout-ribbon .b2l-buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;background:#f4e8d2;border:2px solid #f4e8d2;border-radius:999px;color:#12372f!important;font-weight:800;text-decoration:none;white-space:normal}
+.b2l-checkout-ribbon .b2l-buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;background:#ffbadc;border:2px solid #ffbadc;border-radius:999px;color:#35142f!important;font-weight:800;text-decoration:none;white-space:normal}
 .b2l-checkout-ribbon .b2l-buy:hover{background:#fff;border-color:#fff;text-decoration:none}.b2l-checkout-ribbon a:focus-visible{outline:3px solid #73cfff;outline-offset:3px}
-body.storefront .store-listing-actions .store-link-buy,body.storefront .store-listing-actions .store-link-free{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;min-height:44px;background:#145d46;color:#fff!important;font-weight:800;text-decoration:none;border-radius:100px;border:2px solid #145d46}
-body.storefront .store-listing-actions .store-link-buy:hover,body.storefront .store-listing-actions .store-link-free:hover{background:#104534;border-color:#104534}
-body.storefront .store-listing-actions .store-link-buy:focus-visible,body.storefront .store-listing-actions .store-link-free:focus-visible{outline:3px solid #2688d1;outline-offset:3px}
+body.storefront .store-listing-actions .store-link-buy,body.storefront .store-listing-actions .store-link-free{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;min-height:44px;background:#9f2168;color:#fff!important;font-weight:800;text-decoration:none;border-radius:100px;border:2px solid #9f2168}
+body.storefront .store-listing-actions .store-link-buy:hover,body.storefront .store-listing-actions .store-link-free:hover{background:#35142f;border-color:#35142f}
+body.storefront .store-listing-actions .store-link-buy:focus-visible,body.storefront .store-listing-actions .store-link-free:focus-visible{outline:3px solid #9f2168;outline-offset:3px}
 @media(max-width:600px){.b2l-checkout-ribbon{gap:8px 14px;padding:12px}.b2l-checkout-ribbon .b2l-brand{width:100%}}
 </style>`;
 
@@ -191,7 +191,7 @@ for (const slug of Object.keys(all)) {
 }
 console.log(`✓ Payhip catalog: ${catalogPaid} paid button(s), ${catalogFree} free button(s).`);
 console.log(`✓ Payhip pages: ${pagePaid} paid + ${pageFree} free pages in ${folders} matched folders.`);
-console.log('✓ All 4 paid Payhip product URLs preserved; premium downloads stay out of public HTML.');
+console.log(`✓ Configured ${catalogPaid} paid Payhip catalog links.`);
 const intendedFree = new Map(Object.entries(free).map(([slug,p]) => [p.url, p.name]));
 for (const [url,name] of intendedFree) {
   const found = Object.keys(free).some(slug => free[slug].url === url && (catalogSeen.has(slug) || pageSeen.has(slug)));
