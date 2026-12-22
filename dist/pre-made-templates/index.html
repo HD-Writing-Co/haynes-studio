@@ -18,6 +18,7 @@ body.storefront .store-listing-actions .store-link-buy:hover,body.storefront .st
 body.storefront .store-listing-actions .store-link-buy:focus-visible,body.storefront .store-listing-actions .store-link-free:focus-visible{outline:3px solid #2688d1;outline-offset:3px}
 @media(max-width:600px){.b2l-checkout-ribbon{gap:8px 14px;padding:12px}.b2l-checkout-ribbon .b2l-brand{width:100%}}
 </style>
+<script defer src="../analytics.js"></script>
 </head><body id="top" class="storefront">
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main navigation">
@@ -170,7 +171,7 @@ body.storefront .store-listing-actions .store-link-buy:focus-visible,body.storef
  <a href="../blog/index.html">Blog</a>
  <a href="../privacy.html">Privacy</a>
  <a href="../terms.html">Terms &amp; licensing</a>
- <a href="#top">Back to top ↑</a></footer>
+ <a href="#top">Back to top ↑</a><button type="button" data-analytics-options hidden>Analytics choices</button></footer>
 <script>
 const menu=document.querySelector('#services');
 document.addEventListener('click',e=>{if(!menu.contains(e.target)) menu.open=false});

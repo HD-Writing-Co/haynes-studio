@@ -6,6 +6,7 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="studio.css">
 <script defer src="pages.js"></script>
+<script defer src="analytics.js"></script>
 </head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main navigation">
@@ -50,8 +51,11 @@
       payment details, or other sensitive information in the form.
     </p>
 
+    <h2 id="analytics">Optional analytics</h2>
+    <p>If you choose Allow, Google Analytics uses first-party cookies to measure page visits, device and browser characteristics, approximate location and selected campaign labels. Google receives your IP address when your browser connects. We disable advertising features and exclude inquiry fields and raw query strings from our page reports.</p>
+    <p>We remember your choice in local storage on this browser. Declining leaves the site usable. You can change your mind under Analytics choices in the footer. Declining stops future measurement and removes the site’s Analytics cookies. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a>.</p>
     <p>
-      This site does not include analytics or advertising scripts. Vercel, the
+      Vercel, the
       hosting provider, may process technical information needed to deliver and
       protect the site. If you follow a Payhip link, that provider handles the
       information you submit during checkout under its own privacy terms.
@@ -74,5 +78,5 @@
  <a href="blog/index.html">Blog</a>
  <a href="privacy.html">Privacy</a>
  <a href="terms.html">Terms &amp; licensing</a>
- <a href="#top">Back to top ↑</a></footer>
+ <a href="#top">Back to top ↑</a><button type="button" data-analytics-options hidden>Analytics choices</button></footer>
 </body></html>
