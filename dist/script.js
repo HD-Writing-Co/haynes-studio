@@ -32,8 +32,14 @@ if(form){
  if(hasEmail){const link=$('#email-link');link.hidden=false;link.textContent=email;link.href='mailto:'+email;}
  const directDraft=$('#email-draft');
  if(directDraft)directDraft.hidden=!(liveEndpoint&&hasEmail);
- let draft='';
- form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;if(form.elements._gotcha.value)return;const data=new FormData(form);
+ let draft='', lastAttempt='', sending=false;
+ function allowNewInquiry(){
+   lastAttempt='';
+   submit.disabled=false;
+   status.textContent='';
+   form.removeEventListener('input',allowNewInquiry);
+ }
+ form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;if(!form.reportValidity())return;if(form.elements._gotcha.value)return;const data=new FormData(form);
  draft=`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nInterest: ${data.get('interest')}\nBusiness: ${data.get('business')||'Not supplied'}\nBudget: ${data.get('budget')||'Not sure yet'}\nDeadline: ${data.get('deadline')||'Flexible / not supplied'}\nPlatform: ${data.get('platform')||'Not supplied'}\nContent: ${data.get('content')||'Not supplied'}\nReferences: ${data.get('references')||'Not supplied'}\nRequirements: ${data.get('requirements')||'Not supplied'}\nTemplate / order: ${data.get('order')||'Not supplied'}\n\n${data.get('message')}`;
  function offerDraft(note) {
    $('#draft-text').value=draft;
@@ -54,22 +60,48 @@ if(form){
    status.textContent='Draft prepared. Nothing has been sent.';
    return;
  }
- submit.disabled=true;if(directDraft)directDraft.disabled=true;status.textContent='Sending your inquiry…';const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
+ if(lastAttempt===draft)return;
+ sending=true;
+ submit.disabled=true;
+ if(directDraft)directDraft.disabled=true;
+ status.textContent='Sending your inquiry…';
+ const controller=new AbortController();
+ const slow=setTimeout(()=>{
+   status.textContent='Still waiting for confirmation. Please keep this page open. There’s no need to send again.';
+ },10000);
+ const timeout=setTimeout(()=>controller.abort(),60000);
  try{
-  const payload=Object.fromEntries(data.entries());
- delete payload._gotcha;
- payload._url=location.origin+location.pathname;
- payload._subject='New contact form submission — Back2Life Designs';
-payload._replyto=data.get('email');
-  const result=await fetch(endpoint,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'application/json',Accept:'application/json'},signal:controller.signal});
-  const response=await result.json();
-  if(!result.ok||String(response.success)!=='true')throw new Error(response.message||'Send failed');
-  status.textContent='Thank you. Your inquiry was submitted successfully.';
-  form.reset();
+   const payload=Object.fromEntries(data.entries());
+   delete payload._gotcha;
+   payload._url=location.origin+location.pathname;
+   payload._subject='New contact form submission — Back2Life Designs';
+   payload._replyto=data.get('email');
+   const result=await fetch(endpoint,{
+     method:'POST',body:JSON.stringify(payload),
+     headers:{'Content-Type':'application/json',Accept:'application/json'},
+     signal:controller.signal
+   });
+   const response=await result.json();
+   if(result.ok && String(response.success)==='true'){
+     status.textContent='Thank you. Your inquiry was submitted successfully.';
+     form.reset();
+   }else if(String(response.success)==='false'){
+     status.textContent='The form service couldn’t accept your inquiry. Your details are still here. Please try again or use email.';
+   }else{
+     throw new Error('No confirmation');
+   }
  }catch{
-  status.textContent='Delivery unconfirmed. Your details are still in the form.';
-  offerDraft('We couldn’t confirm delivery. '+(hasEmail?'Send this draft directly to '+email+' using your email app, or copy it below.':'Copy your draft below.'));
- }finally{clearTimeout(timeout);submit.disabled=false;if(directDraft)directDraft.disabled=false;}
+   // The service may have accepted the request even if its reply was lost.
+   lastAttempt=draft;
+   status.textContent='Your inquiry may already be on its way. We haven’t received confirmation yet. No need to send it twice. If you don’t hear back, you can follow up by email.';
+   form.addEventListener('input',allowNewInquiry);
+ }finally{
+   sending=false;
+   clearTimeout(slow);
+   clearTimeout(timeout);
+   submit.disabled=!!lastAttempt;
+   if(directDraft)directDraft.disabled=false;
+ }
  });
  $('[data-close-dialog]').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>submit.focus());
  $('#copy-draft').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(draft);$('#copy-status').textContent='Draft copied. Nothing has been sent.';}catch{$('#draft-text').focus();$('#draft-text').select();$('#copy-status').textContent='Select and copy the draft above using your device’s copy command.';}});
