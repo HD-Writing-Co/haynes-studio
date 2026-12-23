@@ -46,10 +46,16 @@
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.append(tag);
   }
+  document.querySelector('#inquiry-form')?.addEventListener('inquiryaccepted', () => {
+    if (!active || window['ga-disable-' + id] || typeof window.gtag !== 'function') return;
+    try { if (localStorage.getItem(key) !== 'yes') return; } catch { return; }
+    const test = new URLSearchParams(location.search).get('b2l_test') === 'setup';
+    window.gtag('event', test ? 'b2l_inquiry_test' : 'generate_lead', {send_to:id});
+  });
   const box = document.createElement('aside');
   box.className = 'analytics-choice';
   box.setAttribute('aria-label','Analytics preferences');
-  box.innerHTML = '<div>Allow optional Google Analytics cookies to measure page visits? <a href="/privacy.html#analytics">Privacy details</a></div><button type="button" value="no">Decline</button><button type="button" value="yes">Allow</button>';
+  box.innerHTML = '<div>Allow optional Google Analytics cookies to measure visits and count accepted inquiries? <a href="/privacy.html#analytics">Privacy details</a></div><button type="button" value="no">Decline</button><button type="button" value="yes">Allow</button>';
   box.hidden = choice === 'yes' || choice === 'no';
   document.body.append(box);
   toggle.hidden = false;

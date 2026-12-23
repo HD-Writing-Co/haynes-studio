@@ -1,6 +1,7 @@
 @font-face {
   font-family: M;
-  src: url(assets/fonts/mona-sans.woff2) format("woff2");
+  font-display: swap;
+  src: url(assets/fonts/studio-latin.woff2) format("woff2");
 }
 * {
   box-sizing: border-box;
@@ -516,7 +517,7 @@ footer b {
   .hero {
     background:
       linear-gradient(0deg, #290e28 0%, #290e28 53%, transparent 76%),
-      url(assets/billy-studio-hero.webp) 88% top/auto 52% no-repeat,
+      url(assets/hero-mobile.webp) 88% top/auto 52% no-repeat,
       #290e28;
     padding-top: clamp(248px, 65vw, 380px);
     padding-bottom: 38px;
@@ -595,7 +596,7 @@ footer b {
 }
     #submit-inquiry {background:var(--accent);color:white}
 @media (min-width:661px) and (max-width:900px){.hero {background-position:center}.hero p{max-width:46vw}}
-@media (max-width:660px){.hero{background-image:linear-gradient(0deg,#290e28 0%,#290e28 54%,transparent 77%),url(assets/billy-studio-hero.webp)}}
+@media (max-width:660px){.hero{background-image:linear-gradient(0deg,#290e28 0%,#290e28 54%,transparent 77%),url(assets/hero-mobile.webp)}}
 
 /* Shared page navigation */
 nav .brand{display:flex;align-items:center;gap:9px;font:inherit;letter-spacing:inherit}

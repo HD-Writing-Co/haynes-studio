@@ -16,3 +16,6 @@
 .photo-roofrack{background-image:url('assets/roof-crossbars.jpg');background-position:center;background-size:cover}
 .photo-cabinfilter{background-image:url('assets/cabin-filter.jpg');background-position:center;background-size:cover}
 .photo-rotorkit{background-image:url('assets/rotor-pad-kit.jpg');background-position:center;background-size:cover}
+
+.product-card h3:target{scroll-margin-top:100px;outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:420px){.shop-tools{flex-wrap:wrap;gap:12px}.shop-toolbar .filters{max-width:100%;min-width:0}.shop-toolbar .sort-label{font-size:13px}.shop-toolbar .sort-label select{font-size:14px;min-height:40px}}

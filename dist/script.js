@@ -85,6 +85,7 @@ if(form){
    if(result.ok && String(response.success)==='true'){
      status.textContent='Thank you. Your inquiry was submitted successfully.';
      form.reset();
+     form.dispatchEvent(new Event('inquiryaccepted'));
    }else if(String(response.success)==='false'){
      status.textContent='The form service couldn’t accept your inquiry. Your details are still here. Please try again or use email.';
    }else{

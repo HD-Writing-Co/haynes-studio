@@ -24,7 +24,7 @@ function makeCard(item) {
   const detailsHref = item.detailsPath ? `${slug}/${item.detailsPath}` : demoHref;
   const badge = item.badge || (item.tier === 'free' ? 'FREE STARTER' : item.tier === 'premium' ? 'PAID TEMPLATE' : 'PREVIEW');
   const image = item.preview ? `<img src="${esc(item.preview)}" alt="${esc(item.imageAlt)}" loading="lazy" width="1092" height="656">` : `<span class="store-placeholder-title">${esc(item.name)}</span>`;
-  const visual = `<a class="store-listing-visual" href="${esc(demoHref)}" aria-label="Preview ${esc(item.name)}">${image}<span class="store-listing-badge">${badge}</span></a>`;
+  const visual = `<a class="store-listing-visual" href="${esc(demoHref)}" aria-label="${esc(badge)} — Preview ${esc(item.name)}">${image}<span class="store-listing-badge">${badge}</span></a>`;
   const feature = item.featured ? ' store-listing-featured' : '';
   const details = item.detailsPath && item.detailsPath !== item.demoPath ? `<a href="${esc(detailsHref)}" class="store-link-secondary">Details &amp; specifications <span aria-hidden="true">↗</span></a>` : '';
   const link = `<a class="store-link-primary" href="${esc(demoHref)}">View live demo <span aria-hidden="true">↗</span></a>`;
@@ -33,7 +33,7 @@ function makeCard(item) {
   ${visual}
   <div class="store-listing-content">
     <p class="store-listing-kicker">${esc(item.niche)}</p>
-    <h3>${esc(item.name)}</h3>
+    <h2>${esc(item.name)}</h2>
     <p class="store-listing-desc">${esc(item.description)}</p>
     <dl class="store-listing-facts"><div><dt>Best for</dt><dd>${esc(item.idealFor)}</dd></div><div><dt>Built with</dt><dd>${esc(item.platform)}</dd></div></dl>
     <p class="store-listing-price">${esc(item.priceLabel)}</p>
