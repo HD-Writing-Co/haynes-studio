@@ -690,7 +690,7 @@ body .b2l-checkout-ribbon .b2l-buy{color:var(--ink)!important;background:var(--p
 @media(max-width:900px){.guides{grid-template-columns:1fr 1fr}.guide:first-child{grid-column:auto}}
 @media(max-width:650px){.guides{grid-template-columns:1fr;margin-block:30px;gap:24px}}
 
-.analytics-choice:not([hidden]){position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;width:min(94vw,780px);max-height:45vh;overflow:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:white;color:var(--ink);font-size:15px;border:1px solid #d9c6d3;box-shadow:0 8px 30px #35142f22;border-radius:18px;padding:16px}
+.analytics-choice:not([hidden]){font-family:Arial,sans-serif;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;width:min(94vw,780px);max-height:45vh;overflow:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:white;color:var(--ink);font-size:15px;border:1px solid #d9c6d3;box-shadow:0 8px 30px #35142f22;border-radius:18px;padding:16px}
 .analytics-choice div{flex:1 1 285px}
 .analytics-choice a,[data-analytics-options]{color:var(--accent);text-decoration:underline}
 [data-analytics-options]{background:none;padding:0;border:0}
