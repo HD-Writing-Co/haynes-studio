@@ -3,109 +3,218 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Get a practical website audit from Back2Life Designs in Paragould, Arkansas. Receive a personalized PDF with clear next steps.">
+  <meta name="description" content="Explore website audits from Back2Life Designs in Paragould, Arkansas. Get a personalized PDF with clear, prioritized recommendations.">
   <meta name="theme-color" content="#fcf3f8">
   <title>Website Audit | Back2Life Designs</title>
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="studio.css">
   <style>
-    .audit-section{padding:clamp(36px,5vw,80px) 6vw}
-    .audit-section h2{font-size:clamp(34px,4vw,62px)}
-    .audit-section .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .audit-section .plans article{background:var(--paper)}
-    .audit-section .plans h3{font-size:1.6rem}
-    .audit-section details{max-width:850px}
-    .audit-section details p{margin:12px 0}
-    .audit-section a:not(.cta){text-decoration:underline;text-underline-offset:4px}
-    .audit-section a:focus-visible,.page-hero a:focus-visible{outline:3px solid #9f2168;outline-offset:4px}
-    .audit-price{font-size:clamp(40px,5vw,72px);line-height:1.1;margin:12px 0}
-    @media(max-width:760px){.audit-section .plans{grid-template-columns:1fr}.page-hero{grid-template-columns:1fr}.page-hero .paper{box-shadow:none}}
+    .audit-page {
+      --au-ink:#35142f; --au-muted:#554353; --au-accent:#9f2168;
+      --au-paper:#fcf3f8; --au-line:#dfccda; --au-white:#fff;
+      background:#fff; color:var(--au-ink); line-height:1.6;
+    }
+    .audit-page .audit-nav {
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:14px 24px; height:auto; min-height:76px;
+      padding:14px 6%; background:#fff; border-bottom:1px solid var(--au-line);
+      text-align:left;
+    }
+    .audit-page .audit-nav b {margin:0; white-space:normal}
+    .audit-page .audit-brand {display:inline-flex; align-items:center; gap:10px; font-size:20px; font-weight:750}
+    .audit-page .audit-nav-links {display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px}
+    .audit-page .audit-nav-links a {font-size:15px; font-weight:650}
+    .audit-page .audit-nav-links a[aria-current] {color:var(--au-accent)}
+    .audit-page .au-wrap {width:min(1120px,88%); margin-inline:auto}
+    .audit-page .au-kicker {
+      display:block; color:var(--au-accent); font:700 12px/1.4 Arial,sans-serif;
+      text-transform:uppercase; letter-spacing:.12em; margin:0 0 14px;
+    }
+    .audit-page h1,.audit-page h2,.audit-page h3 {
+      color:var(--au-ink); letter-spacing:-.035em; line-height:1.13; text-wrap:balance;
+    }
+    .audit-page h1 {font-size:clamp(42px,5.7vw,82px); margin:0 0 20px; max-width:13ch}
+    .audit-page h2 {font-size:clamp(32px,3.8vw,54px); margin:0 0 14px}
+    .audit-page h3 {font-size:clamp(22px,2.2vw,30px); margin:0 0 9px}
+    .audit-page p {font-size:17px; color:var(--au-muted); margin:0 0 16px; max-width:65ch}
+    .audit-page .au-hero {
+      background:radial-gradient(ellipse at 91% 15%,#f2d8e8 0%,transparent 40%),
+        linear-gradient(125deg,#fffafc 5%,#f9edf5 100%);
+      padding:clamp(42px,6vw,92px) 0;
+    }
+    .audit-page .au-hero-grid {display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(30px,6vw,90px); align-items:center}
+    .audit-page .au-hero h1 em {font:italic 1em/1.13 Georgia,serif; color:var(--au-accent); letter-spacing:-.04em}
+    .audit-page .au-hero p {font-size:clamp(18px,1.7vw,22px); max-width:50ch}
+    .audit-page .au-actions {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin-top:24px}
+    .audit-page .au-button {
+      display:inline-flex; justify-content:center; align-items:center; min-height:48px;
+      border:2px solid var(--au-accent); border-radius:999px; padding:11px 22px;
+      background:var(--au-accent); color:#fff; font-size:16px; font-weight:700;
+      text-decoration:none; line-height:1.35;
+    }
+    .audit-page .au-button:hover {background:#74164b; border-color:#74164b; color:white; text-decoration:none}
+    .audit-page .au-link {font-size:16px; color:var(--au-accent); font-weight:700; text-decoration:underline; text-underline-offset:4px}
+    .audit-page a:focus-visible,.audit-page summary:focus-visible {outline:3px solid #7741b0; outline-offset:4px}
+    .audit-page .au-preview {
+      position:relative; background:#fff; border:1px solid var(--au-line);
+      border-radius:20px; padding:clamp(22px,3vw,38px);
+      box-shadow:8px 9px 0 #e7c7dc, 0 18px 45px #35142f14;
+    }
+    .audit-page .au-preview-top {display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:16px; border-bottom:1px solid var(--au-line)}
+    .audit-page .au-preview-top span {font:700 11px/1.4 Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--au-accent)}
+    .audit-page .au-preview h2 {font-size:clamp(26px,2.6vw,40px); margin:18px 0 8px}
+    .audit-page .au-preview p {font-size:15px; margin-bottom:14px}
+    .audit-page .au-preview-row {display:flex; gap:12px; align-items:center; border-top:1px solid var(--au-line); padding:12px 0; font-size:16px; font-weight:650}
+    .audit-page .au-num {display:grid; place-items:center; flex:none; width:32px; height:32px; border-radius:50%; background:var(--au-paper); color:var(--au-accent); font:700 13px Arial,sans-serif}
+    .audit-page .au-section {padding:clamp(40px,6vw,86px) 0}
+    .audit-page .au-tint {background:var(--au-paper)}
+    .audit-page .au-heading {max-width:740px; margin-bottom:28px}
+    .audit-page .au-features {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+    .audit-page .au-card {
+      display:flex; flex-direction:column; align-items:flex-start; position:relative;
+      border:1px solid var(--au-line); background:#fff; border-radius:18px; padding:clamp(20px,2.5vw,32px);
+    }
+    .audit-page .au-card p:last-child {margin-bottom:0}
+    .audit-page .au-card .au-num {margin-bottom:16px; width:38px; height:38px}
+    .audit-page .au-packages {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+    .audit-page .au-package {border:1px solid var(--au-line); background:#fff; border-radius:22px; padding:clamp(24px,3vw,40px); display:flex; flex-direction:column; align-items:flex-start}
+    .audit-page .au-package-standard {border:2px solid var(--au-accent)}
+    .audit-page .au-price {font-size:clamp(42px,4.5vw,64px); line-height:1.1; font-weight:750; letter-spacing:-.05em; color:var(--au-ink); margin:6px 0 10px}
+    .audit-page .au-limit {font-weight:700; color:var(--au-accent); margin-bottom:14px}
+    .audit-page .au-package ul {padding-left:21px; margin:0 0 22px; color:var(--au-muted); font-size:16px}
+    .audit-page .au-package li {margin:6px 0}
+    .audit-page .au-package .au-button {margin-top:auto}
+    .audit-page .au-addons {margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .audit-page .au-addon {border-left:4px solid var(--au-accent); background:#fff; border-radius:0 12px 12px 0; padding:16px 18px}
+    .audit-page .au-addon strong {display:block; font-size:17px}
+    .audit-page .au-addon span {font-size:15px; color:var(--au-muted)}
+    .audit-page .au-faq {max-width:800px}
+    .audit-page .au-faq details {border-bottom:1px solid var(--au-line); padding:15px 0}
+    .audit-page .au-faq summary {font-size:18px; color:var(--au-ink); cursor:pointer}
+    .audit-page .au-faq details p {margin:10px 0 0}
+    .audit-page .au-end {background:var(--au-ink); color:white; border-radius:22px; padding:clamp(24px,4vw,48px); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px}
+    .audit-page .au-end h2,.audit-page .au-end p {color:white}
+    .audit-page .au-end .au-button {background:#fff; color:var(--au-ink); border-color:#fff}
+    .audit-page .au-end .au-button:hover {background:var(--au-paper)}
+    .audit-page footer {padding:24px 6%; border-top:1px solid var(--au-line); gap:12px 22px; color:var(--au-muted)}
+    .audit-page footer a {text-decoration:underline; text-underline-offset:3px}
+    @media(max-width:800px) {
+      .audit-page .au-hero-grid {grid-template-columns:1fr; gap:30px}
+      .audit-page .au-preview {max-width:560px}
+      .audit-page .au-features {grid-template-columns:1fr}
+      .audit-page .au-card {padding:20px}
+    }
+    @media(max-width:600px) {
+      .audit-page .audit-nav {padding:14px 6%; gap:10px}
+      .audit-page .audit-nav-links {gap:8px 15px}
+      .audit-page .au-packages,.audit-page .au-addons {grid-template-columns:1fr}
+      .audit-page .au-button {width:100%}
+      .audit-page .au-wrap {width:90%}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .audit-page * {scroll-behavior:auto!important}
+    }
   </style>
 </head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Main navigation">
-  <b><a class="brand" href="index.html"><span class="logo">B</span>Back2Life Designs</a></b>
-  <a href="index.html#work">Industries</a>
-  <a href="pre-made-templates/index.html">Templates</a>
-  <details><summary>Services</summary><div>
-    <a href="web-design.html">Web design</a>
-    <a href="content-writing.html">Content writing</a>
-    <a href="seo.html">SEO</a>
-    <a href="content-marketing.html">Content marketing</a>
-    <a href="website-audit.html" aria-current="page">Website audit</a>
-  </div></details>
-  <a href="index.html#process">Process</a>
-  <a href="index.html#pricing">Pricing</a>
-  <a href="about.html">About us</a>
-  <a href="blog/index.html">Blog</a>
-  <a class="cta" href="index.html#contact">Message Billy →</a>
-</nav>
-<main id="main">
-  <header class="page-hero">
-    <div>
-      <small>Website audits / Paragould &amp; Northeast Arkansas</small>
-      <h1>See your website through <em>your customers’ eyes.</em></h1>
-      <p>Get a focused review of your website with practical recommendations from Billy Haynes at Back2Life Designs.</p>
-      <a class="cta" href="#audit-price">View the $29.99 audit ↓</a>
+<body class="audit-page" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="audit-nav" aria-label="Main navigation">
+    <b><a class="audit-brand" href="index.html"><span class="logo" aria-hidden="true">B</span>Back2Life Designs</a></b>
+    <div class="audit-nav-links">
+      <a href="index.html">Studio home</a>
+      <a href="#included">What's included</a>
+      <a href="#audit-price" aria-current="page">Packages</a>
+      <a href="#questions">FAQ</a>
     </div>
-    <div class="paper">
-      <small>What you receive</small>
-      <h2>A clear plan for your next steps.</h2>
-      <ol><li>Review of up to 5 or 15 public pages</li><li>Mobile usability and basic SEO checks</li><li>Personalized PDF with prioritized recommendations</li></ol>
-    </div>
-  </header>
-  <section class="audit-section" id="included">
-    <small>Included in the audit</small>
-    <h2>Find the opportunities that matter.</h2>
-    <div class="plans">
-      <article><small>01 / Usability</small><h3>Customer experience</h3><p>Review navigation, mobile layout and how easily visitors can contact you or take the next step.</p></article>
-      <article><small>02 / Search</small><h3>SEO essentials</h3><p>Check page titles, headings and basic search readiness on the selected public pages.</p></article>
-      <article><small>03 / Report</small><h3>Actionable PDF</h3><p>Receive a concise report highlighting findings and suggested improvements. Implementation is quoted separately.</p></article>
-    </div>
-  </section>
-  <section class="audit-section" id="audit-price">
-    <small>Audit packages</small>
-    <h2>Choose your review.</h2>
-    <div class="plans">
-      <article>
-        <small>Basic audit</small>
-        <h3 class="audit-price">$29.99</h3>
-        <p>Up to 5 public pages. A focused review of the pages your customers use most, such as Home, About, Services and Contact.</p>
-        <p>Includes a personalized PDF with prioritized findings and practical next steps.</p>
-        <a class="cta" href="index.html?audit=basic#contact">Request Basic →</a>
-      </article>
-      <article>
-        <small>Standard audit</small>
-        <h3 class="audit-price">$49.99</h3>
-        <p>Up to 15 public pages. A broader review for businesses with multiple services, locations, products or articles.</p>
-        <p>Includes the Basic checks plus a wider page review and prioritized PDF recommendations.</p>
-        <a class="cta" href="index.html?audit=standard#contact">Request Standard →</a>
-      </article>
-    </div>
-    <p style="margin-top:20px">Need a little more? Request 5 additional pages for $15 or a competitor homepage comparison for $19.99. Larger or specialized reviews are quoted separately.</p>
-    <p>Payment instructions and delivery timing will be confirmed before work begins.</p>
-  </section>
-  <section class="page-hero">
-    <div><small>Getting started</small><h2>Have these ready.</h2>
-    <p>Tell us which package you want and share your website address, main business goal and report delivery email.</p>
-    <a class="cta" href="index.html#contact">Message Billy →</a></div>
-    <div class="paper"><small>What to share</small><ol><li>Your website address</li><li>Your main business goal</li><li>Your email for the report</li></ol></div>
-  </section>
-  <section class="audit-section">
-    <small>Common questions</small><h2>Before you order.</h2>
-    <details><summary>What counts as a page?</summary><p>Each individual public URL selected for review counts as one page. Large stores and article libraries are sampled within the selected limit.</p></details>
-    <details><summary>Does the audit include fixes?</summary><p>The audit includes recommendations. Design and development work requires a separate agreement.</p></details>
-    <details><summary>Can you review a larger website?</summary><p>Yes. Choose Standard for up to 15 pages, request additional pages, or ask for a custom quote for a deeper review.</p></details>
-    <details><summary>Do you need a login?</summary><p>No. The basic audit covers publicly accessible pages. Please do not send passwords.</p></details>
-  </section>
-</main>
-<footer>
-  <span>© <span id="year">2026</span> Back2Life Designs</span>
-  <a href="privacy.html">Privacy</a>
-  <a href="terms.html">Terms &amp; licensing</a>
-  <a href="#top">Back to top ↑</a>
-</footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  </nav>
+  <main id="main">
+    <header class="au-hero">
+      <div class="au-wrap au-hero-grid">
+        <div>
+          <span class="au-kicker">Website audits · Northeast Arkansas</span>
+          <h1>See your site through <em>your customers’ eyes.</em></h1>
+          <p>Get a practical review of your website and a personalized PDF showing what to improve first.</p>
+          <div class="au-actions">
+            <a class="au-button" href="#audit-price">Compare packages ↓</a>
+            <a class="au-link" href="#included">See what's included</a>
+          </div>
+        </div>
+        <div class="au-preview" aria-label="Example report contents">
+          <div class="au-preview-top"><span>Back2Life Designs</span><span>Report guide</span></div>
+          <h2>Your audit at a glance</h2>
+          <p>A clear, easy-to-follow review.</p>
+          <div class="au-preview-row"><span class="au-num">01</span>Customer experience</div>
+          <div class="au-preview-row"><span class="au-num">02</span>SEO essentials</div>
+          <div class="au-preview-row"><span class="au-num">03</span>Prioritized next steps</div>
+        </div>
+      </div>
+    </header>
+    <section class="au-section" id="included">
+      <div class="au-wrap">
+        <div class="au-heading">
+          <span class="au-kicker">What's included</span>
+          <h2>Useful findings, clearly explained.</h2>
+          <p>Both packages cover the same core checks. Standard extends the review to more public pages.</p>
+        </div>
+        <div class="au-features">
+          <article class="au-card"><span class="au-num">01</span><h3>Customer experience</h3><p>Review navigation, mobile layout and how easily visitors can contact you or take the next step.</p></article>
+          <article class="au-card"><span class="au-num">02</span><h3>SEO essentials</h3><p>Check page titles, headings and basic search readiness on the selected public pages.</p></article>
+          <article class="au-card"><span class="au-num">03</span><h3>Personalized PDF</h3><p>Receive a concise report with findings and practical recommendations ordered by priority.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="au-section au-tint" id="audit-price">
+      <div class="au-wrap">
+        <div class="au-heading"><span class="au-kicker">Audit packages</span><h2>Choose your review.</h2><p>Start with the coverage that fits your site.</p></div>
+        <div class="au-packages">
+          <article class="au-package">
+            <span class="au-kicker">Basic audit</span>
+            <div class="au-price">$29.99</div>
+            <p class="au-limit">Up to 5 public pages</p>
+            <p>For small business sites with a handful of core pages.</p>
+            <ul><li>Usability and mobile review</li><li>Basic SEO checks</li><li>Personalized PDF with next steps</li></ul>
+            <a class="au-button" href="index.html?audit=basic#contact">Request Basic →</a>
+          </article>
+          <article class="au-package au-package-standard">
+            <span class="au-kicker">Standard audit</span>
+            <div class="au-price">$49.99</div>
+            <p class="au-limit">Up to 15 public pages</p>
+            <p>For sites with more services, locations, products or articles.</p>
+            <ul><li>All Basic audit checks</li><li>Broader selection of public pages</li><li>Personalized PDF with prioritized findings</li></ul>
+            <a class="au-button" href="index.html?audit=standard#contact">Request Standard →</a>
+          </article>
+        </div>
+        <div class="au-addons" aria-label="Optional upgrades">
+          <div class="au-addon"><strong>Additional 5 pages · $15</strong><span>Request extra coverage when needed.</span></div>
+          <div class="au-addon"><strong>Competitor comparison · $19.99</strong><span>Compare one competitor’s homepage.</span></div>
+        </div>
+        <p style="margin-top:18px">Larger or specialized reviews are quoted separately. Payment instructions and delivery timing are confirmed before work begins.</p>
+      </div>
+    </section>
+    <section class="au-section" id="questions">
+      <div class="au-wrap">
+        <div class="au-heading"><span class="au-kicker">Common questions</span><h2>Before you request an audit.</h2></div>
+        <div class="au-faq">
+          <details><summary>What counts as a page?</summary><p>Each public URL selected for review counts as one page. Large stores and article libraries are sampled within your package limit.</p></details>
+          <details><summary>Does the audit include fixes?</summary><p>The report includes recommendations. Design and development work requires a separate agreement.</p></details>
+          <details><summary>Can you review a larger website?</summary><p>Yes. Choose Standard for up to 15 pages, request additional pages or ask for a custom quote.</p></details>
+          <details><summary>Do you need a login?</summary><p>No. The audit covers publicly accessible pages. Please do not send passwords.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="au-section au-tint">
+      <div class="au-wrap au-end">
+        <div><span class="au-kicker" style="color:#ffd0e8">Getting started</span><h2>Ready for your review?</h2><p>Share your website URL, main goal and delivery email when you request an audit.</p></div>
+        <a class="au-button" href="#audit-price">Choose a package ↑</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>© <span id="year">2027</span> Back2Life Designs</span>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms &amp; licensing</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
 </html>
