@@ -22,6 +22,9 @@ const form=$('#inquiry-form'),dialog=$('#draft-dialog'),status=$('#form-status')
 if(form){
  const select=$('#interest');const params=new URLSearchParams(location.search);
  if(params.get('interest')==='customization')select.value='Template customization';
+ const auditPackage=params.get('audit');
+ if(auditPackage==='basic')select.value='Basic website audit';
+ if(auditPackage==='standard')select.value='Standard website audit';
  if(params.get('template')&&form.elements.order)form.elements.order.value=params.get('template').slice(0,150);
  $$('[data-inquiry]').forEach(a=>a.addEventListener('click',()=>{select.value=a.dataset.inquiry;}));
  const endpoint=settings.formEndpoint?.trim();const email=settings.email?.trim();
