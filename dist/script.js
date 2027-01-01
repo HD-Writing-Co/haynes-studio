@@ -28,9 +28,9 @@ if(form){
  if(params.get('template')&&form.elements.order)form.elements.order.value=params.get('template').slice(0,150);
  $$('[data-inquiry]').forEach(a=>a.addEventListener('click',()=>{select.value=a.dataset.inquiry;}));
  const endpoint=settings.formEndpoint?.trim();const email=settings.email?.trim();
- const liveEndpoint=!!endpoint&&validHttps(endpoint), hasEmail=!!email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+ const liveEndpoint=!!endpoint&&(endpoint==='/api/inquiry'||validHttps(endpoint)), hasEmail=!!email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
  const submit=$('#submit-inquiry');submit.disabled=false;
- if(liveEndpoint){submit.firstChild.textContent='Send inquiry ';$('#contact-mode').textContent='Your inquiry is sent to the studio’s connected form service.';}
+ if(liveEndpoint){submit.firstChild.textContent='Send inquiry ';$('#contact-mode').textContent='Your inquiry is sent securely to the studio.';}
  else if(hasEmail){submit.firstChild.textContent='Prepare email ';$('#contact-mode').textContent='Prepare an email draft, then review and send it in your email app.';}
  if(hasEmail){const link=$('#email-link');link.hidden=false;link.textContent=email;link.href='mailto:'+email;}
  const directDraft=$('#email-draft');
